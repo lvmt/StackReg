@@ -1,5 +1,7 @@
 # StackReg
 
+**[下载 Windows x64 安装包（v0.1.0）](https://github.com/lvmt/StackReg/releases/download/v0.1.0/StackReg-0.1.0-Windows-x64-Setup.exe)**
+
 Spatial transcripts 3D match software
 
 StackReg 用于连续空间组学切片的配准、质控和三维预览。输入为包含空间坐标的 `.h5ad` 切片，支持检查相邻切片、手动修正、保存工程及导出对齐坐标。

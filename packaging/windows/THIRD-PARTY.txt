@@ -1,0 +1,14 @@
+StackReg for Windows includes CPython and third-party Python wheels.
+The runtime's LICENSE.txt and Lib/site-packages/*dist-info directories
+contain upstream distribution metadata, copyrights and license notices.
+requirements.lock lists the distributed versions and accepted wheel hashes.
+
+Qt for Python (PySide6 Essentials and shiboken6) and the Qt runtime are
+provided as separate, dynamically loaded libraries. License texts are
+included in licenses/. Upstream sources for the bundled 6.8.3 release:
+https://download.qt.io/archive/qt/6.8/6.8.3/single/
+https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.8.3
+https://pypi.org/project/PySide6-Essentials/6.8.3/
+
+Microsoft Visual C++ Redistributable runtime components are distributed
+under Microsoft's Visual Studio redistribution terms.

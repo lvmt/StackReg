@@ -1,0 +1,10 @@
+numpy>=1.23
+scipy>=1.9
+scikit-learn>=1.1
+anndata>=0.9
+h5py>=3.7
+opencv-python>=4.6
+matplotlib>=3.5
+tifffile>=2022.5
+PyQt5>=5.15  # or PySide6>=6.4 (set STACKREG_QT=PySide6 to force it)
+pytest>=7  # tests only

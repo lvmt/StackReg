@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, coverage, and type-checking caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# StackReg-generated output
+*_stackreg/
+results_*/
+
+# Local test and sample data
+/data/
+/datasets/
+/test_data/
+/testdata/
+/sample_data/
+/tests/data/
+/tests/fixtures/
+
+# Research data and exported projects, including files outside the default folders
+*.h5ad
+*.h5
+*.hdf5
+*.zarr/
+*.stackreg
+*.tif
+*.tiff
+*.ply
+transforms.json
+transforms.csv
+pair_metrics.csv

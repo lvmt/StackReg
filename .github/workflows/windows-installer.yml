@@ -1,0 +1,65 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools and check version tag
+        shell: pwsh
+        run: |
+          python -m pip install uv==0.11.23
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $version = python -c "from stackreg import __version__; print(__version__)"
+            if ($env:GITHUB_REF_NAME -ne "v$version") { throw "Tag must match StackReg version v$version" }
+          }
+      - name: Build offline installer
+        shell: pwsh
+        run: |
+          $setup = Join-Path $env:RUNNER_TEMP 'innosetup-6.4.3.exe'
+          $dest = Join-Path $env:RUNNER_TEMP 'StackReg-Inno'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_4_3/innosetup-6.4.3.exe' -OutFile $setup
+          if ((Get-FileHash $setup).Hash -ne 'F3C42116542C4CC57263C5BA6C4FEABFC49FE771F2F98A79D2F7628B8762723B') {
+            throw 'Unexpected Inno Setup compiler installer checksum'
+          }
+          $process = Start-Process $setup -ArgumentList '/VERYSILENT','/CURRENTUSER','/SUPPRESSMSGBOXES','/NORESTART','/NOICONS',('/DIR="' + $dest + '"') -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode) { throw "Compiler setup failed: $($process.ExitCode)" }
+          python packaging/windows/build.py --iscc (Join-Path $dest 'ISCC.exe')
+      - name: Test installed distribution
+        run: python packaging/windows/verify_install.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StackReg-Windows-x64
+          path: |
+            dist/*.exe
+            dist/*.sha256
+          if-no-files-found: error
+
+  draft-release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: StackReg-Windows-x64
+          path: release
+      - name: Attach installer and checksum to draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "StackReg $TAG" --generate-notes
